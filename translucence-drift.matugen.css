@@ -1,0 +1,116 @@
+/**
+ * @name Translucence Drift (matugen colors)
+ * @version 1.0.0
+ * @description Material-You colour layer for Translucence Drift. This file is the
+ *   matugen TEMPLATE — DMS/matugen renders it into your Vesktop themes folder on
+ *   every wallpaper change / theme switch. Edit the template, never the output.
+ * @author Translucence Drift
+ *
+ * ── SETUP ────────────────────────────────────────────────────────────────────
+ *  1. Upload the main theme (translucence-drift.css) to your GitHub repo as raw
+ *     file, then edit the @import URL below to point at it.
+ *  2. Copy THIS file to:
+ *        ~/.config/matugen/templates/translucence-drift.css
+ *  3. Register it (DMS runs matugen for you) in ~/.config/matugen/config.toml —
+ *     absolute paths, as DMS requires:
+ *
+ *        [config]
+ *
+ *        [templates.translucence_drift]
+ *        input_path  = '/home/YOU/.config/matugen/templates/translucence-drift.css'
+ *        output_path = '/home/YOU/.config/vesktop/themes/translucence-drift.css'
+ *
+ *     (Flatpak Vesktop instead: output to
+ *      ~/.var/app/dev.vencord.Vesktop/config/vesktop/themes/ )
+ *  4. Enable "Translucence Drift (matugen colors)" once in
+ *     Vencord/Vesktop Settings → Themes → Local Themes. The filename never
+ *     changes, so it stays enabled while matugen rewrites its contents.
+ *
+ *  Notes:
+ *   - `.default` below = mode-aware. Change every `.default.` to `.dark.` if you
+ *     never want light-scheme colours (this theme is dark-designed).
+ *   - Every percentage is a taste knob: raise alpha for more solid panels,
+ *     lower it for more of driftwm's frost showing through.
+ *   - Requires the main theme's fonts installed: Comic Sans MS + Comic Mono.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+/* Main theme boilerplate — upload translucence-drift.css and update this URL: */
+@import url("https://raw.githubusercontent.com/YOUR-USERNAME/YOUR-REPO/main/translucence-drift.css");
+
+:root {
+  /* window tint layered over driftwm's dual-Kawase frost (no image, no blur) */
+  --app-bg: color-mix(in srgb, {{colors.surface.default.hex}} 20%, transparent);
+
+  /* accent family — everything else derives from --accent in the main theme */
+  --accent: {{colors.primary.default.hex}};
+  --accent-text-color: {{colors.on_primary.default.hex}};
+  --accent-secondary-text-color: {{colors.on_surface.default.hex}};
+  --alert: {{colors.error.default.hex}};
+  --alert-text-color: {{colors.on_error.default.hex}};
+  --alert-action-color: {{colors.on_error.default.hex}};
+  --mention: {{colors.primary.default.hex}};
+  --reply: {{colors.tertiary.default.hex}};
+
+  /* translucent surfaces — M3 surface-container tones, kept airy on purpose */
+  --sidebar-color: color-mix(in srgb, {{colors.surface_container_low.default.hex}} 45%, transparent);
+  --main-content-color: color-mix(in srgb, {{colors.surface_container.default.hex}} 42%, transparent);
+  --message-color: color-mix(in srgb, {{colors.surface_container_high.default.hex}} 45%, transparent);
+  --message-color-hover: color-mix(in srgb, {{colors.surface_container_highest.default.hex}} 55%, transparent);
+  --popout-color: color-mix(in srgb, {{colors.surface_container_highest.default.hex}} 68%, transparent);
+  --card-color: color-mix(in srgb, {{colors.secondary_container.default.hex}} 26%, transparent);
+  --card-color-hover: color-mix(in srgb, {{colors.secondary_container.default.hex}} 34%, transparent);
+  --card-color-select: color-mix(in srgb, {{colors.secondary_container.default.hex}} 42%, transparent);
+  --server-folder-color: color-mix(in srgb, {{colors.on_surface.default.hex}} 12%, transparent);
+
+  /* text inputs (triplets feed rgba(var(--textarea-color), var(--textarea-alpha))) */
+  --textarea-color: {{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}};
+  --textarea-text-color: {{colors.on_surface.default.hex}};
+  --textarea-placeholder-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 70%, transparent);
+  --notification-color: {{colors.on_primary.default.hex}};
+
+  /* controls — M3 switch: primary thumb on secondary-container track */
+  --switch-slider-color: color-mix(in srgb, {{colors.secondary_container.default.hex}} 80%, transparent);
+  --switch-knob-color: {{colors.primary.default.hex}};
+  --scrollbar-color: {{colors.on_surface.default.red}}, {{colors.on_surface.default.green}}, {{colors.on_surface.default.blue}};
+
+  /* buttons */
+  --button-action-color: {{colors.on_primary.default.hex}};
+
+  /* titlebar Discord logo — back = badge behind the svg, fg = the glyph */
+  --logo-bg: color-mix(in srgb, {{colors.primary_container.default.hex}} 72%, transparent);
+  --logo-fg: {{colors.on_primary_container.default.hex}};
+}
+
+.theme-dark,
+.theme-light {
+  /* text */
+  --text-primary: {{colors.on_surface.default.hex}};
+  --text-secondary: {{colors.on_surface_variant.default.hex}};
+  --text-default: {{colors.on_surface.default.hex}};
+  --text-muted: {{colors.outline.default.hex}};
+  --text-strong: {{colors.on_surface.default.hex}};
+  --channels-default: {{colors.on_surface_variant.default.hex}};
+  --channel-icon: {{colors.on_surface_variant.default.hex}};
+
+  /* icons */
+  --icon-primary: {{colors.on_surface.default.hex}};
+  --icon-secondary: {{colors.on_surface_variant.default.hex}};
+  --icon-tertiary: {{colors.outline_variant.default.hex}};
+
+  /* interactive elements */
+  --interactive-normal: {{colors.on_surface_variant.default.hex}};
+  --interactive-hover: {{colors.on_surface.default.hex}};
+  --interactive-active: {{colors.on_surface.default.hex}};
+  --interactive-muted: {{colors.outline.default.hex}};
+
+  /* M3 state layers (hover 8% / pressed 12% / selected = secondary-container) */
+  --background-modifier-hover: color-mix(in srgb, {{colors.on_surface.default.hex}} 8%, transparent);
+  --background-modifier-active: color-mix(in srgb, {{colors.on_surface.default.hex}} 12%, transparent);
+  --background-modifier-selected: color-mix(in srgb, {{colors.secondary_container.default.hex}} 50%, transparent);
+  --background-modifier-accent: color-mix(in srgb, {{colors.on_surface.default.hex}} 16%, transparent);
+
+  /* brand text */
+  --text-brand: {{colors.primary.default.hex}};
+  --text-link: {{colors.primary.default.hex}};
+}

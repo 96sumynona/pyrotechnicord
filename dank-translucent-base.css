@@ -1,0 +1,564 @@
+/**
+ * @name Dank Translucent (base)
+ * @version 1.0.0
+ * @description Stock-discord layout + Material 3 colours (from DMS/dank-discord),
+ *   made translucent for driftwm's compositor frost, with frosted floating
+ *   surfaces, Comic fonts and no minimise button. Colours are overridden by the
+ *   matugen-generated companion file.
+ * @author based on DMS (dux-shell) + Translucence (CapnKitten)
+ */
+
+:root {
+  /* ===================== FONTS ===================== */
+  --font-sans: "Comic Sans MS", "Comic Mono", "Noto Sans", sans-serif;
+  --font-mono: "Comic Mono", "Comic Sans MS", ui-monospace, monospace;
+
+  /* ===================== BLUR =====================
+     Only floating surfaces blur (menus, popouts, modals — things that can
+     have Discord content behind them). Docked panels just use the translucent
+     colours below so driftwm's frost shows through. */
+  --panel-blur: 12px;
+
+  /* ===================== TRANSPARENCY ===================== */
+  --tint-content: 55%; /* content surfaces: raise = more solid, lower = more driftwm frost */
+  --tint-chrome: 62%; /* chrome surfaces: raise = more solid, lower = more driftwm frost */
+  --tint-raised: 78%; /* raised surfaces: raise = more solid, lower = more driftwm frost */
+  --tint-overlay: 84%; /* overlay surfaces: raise = more solid, lower = more driftwm frost */
+
+  /* ===================== TITLEBAR LOGO ===================== */
+  --logo-bg: transparent;
+  --logo-fg: hsl(0, 0%, 100%);
+}
+
+/* fonts */
+body,
+#app-mount {
+  font-family: var(--font-sans) !important;
+}
+.theme-dark,
+.theme-light {
+  --font-primary: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-code: var(--font-mono);
+}
+
+/* hide minimise — driftwm has no minimize (max + close stay) */
+[class*="winButton"][aria-label*="Minimiz" i],
+[class*="winButton"][aria-label*="Minimis" i] {
+  display: none !important;
+}
+
+/* ---- Discord logo (top-left), colourable via --logo-bg / --logo-fg ---- */
+.titleBar_gnMEnp [class*="wordmark"] {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  align-items: center;
+  background-color: var(--logo-bg);
+  border-radius: 8px;
+  padding: 2px 8px;
+  color: var(--logo-fg);
+}
+.titleBar_gnMEnp [class*="wordmark"] svg,
+.titleBar_gnMEnp [class*="wordmark"] path {
+  fill: var(--logo-fg);
+}
+.titleBar_gnMEnp:not(:has([class*="wordmark"])) {
+  position: relative;
+}
+.titleBar_gnMEnp:not(:has([class*="wordmark"]))::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background-color: var(--logo-bg);
+}
+.titleBar_gnMEnp:not(:has([class*="wordmark"]))::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  background-color: var(--logo-fg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22%3E%3Cpath d%3D%22M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.29521.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z%22%2F%3E%3C%2Fsvg%3E") center / 16px 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 24 24%22%3E%3Cpath d%3D%22M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.29521.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z%22%2F%3E%3C%2Fsvg%3E") center / 16px 16px no-repeat;
+  pointer-events: none;
+}
+
+/* base layers must be transparent so driftwm's frost shows through */
+body,
+.app_QbT-Jy,
+.bg_Fd0FEH {
+  background-color: transparent !important;
+}
+
+/* ===================== FLOATING SURFACES (frosted) =====================
+   Plain blur only — no saturate/brightness chains. */
+.container_oDjP9R .content_oDjP9R {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.jumpToPresentBar_j9Vvzj {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.toolbar_hPmUPu {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.buttonsContainer_N3Anbl .button_N3Anbl {
+  backdrop-filter: blur(5px) !important;
+}
+.bd-notice {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.bd-notification {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.bd-modal-root {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.popout_uFkqU2 {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.tooltip_ZDdyhE {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.popoutContainer_j9Vvzj {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.actionButtons_Q2cxvN, .closeButton_QGyCSa {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.root__KoJTP {
+  backdrop-filter: blur(calc(var(--panel-blur) * 1.25)) !important;
+}
+.root__KoJTP.popout_Xe75gx {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.backdrop__78332 {
+  backdrop-filter: blur(calc(var(--panel-blur) * 1.4)) !important;
+}
+.container_dvN-MP {
+  backdrop-filter: blur(calc(var(--panel-blur) * 1.25)) !important;
+}
+.uploadModal_TLgD1o {
+  backdrop-filter: blur(calc(var(--panel-blur) * 1.4)) !important;
+}
+.directoryContainer_da3f59 {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.backdrop_Y0eJLL {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.container_Xweo-z {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.contentWrapper_Z0Mo0M {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.autocomplete_CAMiwx {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.container_d5ae15::before {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.menu_M3qk4j::before {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.menu_M3qk4j#image-context {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.layerContainer_VVADeK .backdrop__78332 + .layer_C_WHpX + .layer_VVADeK .menu_M3qk4j {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.layer_VVADeK ~ .layer_VVADeK .menu_M3qk4j {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.contentWrapper_58b0l2 {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.wrapper_-sZhZn:not(.emojiPickerHasTabWrapper_-sZhZn) {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.diversitySelectorOptions_eHzdRB {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.wrapper_kSdzCr {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.wrapper_6AvvhR .unicodeShortcut_ufks4w {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.popout_R0WNX5 {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.messagesPopoutWrap_6bgemo {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.container__9497c {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.container_uTMZTY {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.container_cbVzxY {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.premiumPromo__3a1b6 {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.topicsPillContainer_j9Vvzj {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.container_c0tu5x {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.popout_j5xNzb {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.user-profile-popout:not(.custom-user-profile-theme) {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.inner_rmCN9_ {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.container_aTnRjo {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+.scrim_od1dl1 {
+  backdrop-filter: blur(5px) !important;
+}
+.standardSidebarView_jnk11m {
+  backdrop-filter: blur(var(--panel-blur)) !important;
+}
+
+/* ===================== COLOUR LAYER (M3, translucent) ===================== */
+.theme-dark,
+.theme-light,
+.visual-refresh.theme-dark,
+.visual-refresh.theme-light,
+.visual-refresh .theme-dark,
+.visual-refresh .theme-light {
+    /* base backgrounds — MD3 elevation: content darkest, chrome lighter */
+    --background-base-low: color-mix(in srgb, #141218 var(--tint-content), transparent) !important;
+    --chat-background: color-mix(in srgb, #141218 var(--tint-content), transparent) !important;
+    --chat-background-default: color-mix(in srgb, #141218 var(--tint-content), transparent) !important;
+    --background-primary: color-mix(in srgb, #141218 var(--tint-content), transparent) !important;
+    --bg-base-primary: color-mix(in srgb, #141218 var(--tint-content), transparent) !important;
+    --home-background: color-mix(in srgb, #141218 var(--tint-content), transparent) !important;
+
+    --background-base-lower: color-mix(in srgb, #1d1b20 var(--tint-chrome), transparent) !important;
+    --background-secondary: color-mix(in srgb, #1d1b20 var(--tint-chrome), transparent) !important;
+    --bg-base-secondary: color-mix(in srgb, #1d1b20 var(--tint-chrome), transparent) !important;
+    --custom-channel-members-bg: color-mix(in srgb, #1d1b20 var(--tint-chrome), transparent) !important;
+
+    --background-base-lowest: color-mix(in srgb, #211f24 var(--tint-chrome), transparent) !important;
+    --app-frame-background: color-mix(in srgb, #211f24 var(--tint-chrome), transparent) !important;
+    --background-tertiary: color-mix(in srgb, #211f24 var(--tint-chrome), transparent) !important;
+    --background-secondary-alt: color-mix(in srgb, #211f24 var(--tint-chrome), transparent) !important;
+    --bg-base-tertiary: color-mix(in srgb, #211f24 var(--tint-chrome), transparent) !important;
+    --__header-bar-background: color-mix(in srgb, #211f24 var(--tint-chrome), transparent) !important;
+
+    --background-surface-high: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --bg-surface-raised: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --card-primary-bg: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --activity-card-background: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+
+    --background-surface-higher: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --bg-surface-overlay: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --background-floating: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --background-nested-floating: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --autocomplete-bg: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+
+    --background-surface-highest: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --modal-background: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --modal-footer-background: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --background-accent: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --card-secondary-bg: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --user-profile-overlay-background: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+
+    --chat-border: color-mix(in srgb, #49454e 50%, transparent) !important;
+
+    /* text */
+    --text-default: #e6e0e9 !important;
+    --text-normal: #e6e0e9 !important;
+    --text-primary: #e6e0e9 !important;
+    --text-strong: #e6e0e9 !important;
+    --header-primary: #e6e0e9 !important;
+    --embed-title: #e6e0e9 !important;
+    --interactive-active: #e6e0e9 !important;
+    --input-text-default: #e6e0e9 !important;
+
+    --text-secondary: #cac4cf !important;
+    --text-muted: #cac4cf !important;
+    --text-subtle: #cac4cf !important;
+    --text-tertiary: #cac4cf !important;
+    --chat-text-muted: #cac4cf !important;
+    --header-secondary: #cac4cf !important;
+    --header-muted: #cac4cf !important;
+    --text-muted-on-default: #cac4cf !important;
+    --text-low-contrast: #cac4cf !important;
+
+    --interactive-normal: #cac4cf !important;
+    --channels-default: #948f99 !important;
+    --channel-icon: #948f99 !important;
+    --icon-primary: #cac4cf !important;
+    --icon-secondary: #cac4cf !important;
+    --icon-tertiary: #cac4cf !important;
+    --interactive-icon-default: #cac4cf !important;
+    --interactive-hover: #e6e0e9 !important;
+    --interactive-icon-hover: #e6e0e9 !important;
+    --interactive-icon-active: #e6e0e9 !important;
+    --interactive-text-hover: #e6e0e9 !important;
+    --interactive-text-active: #e6e0e9 !important;
+
+    --interactive-muted: #49454e !important;
+    --icon-muted: #948f99 !important;
+    --channel-text-area-placeholder: #948f99 !important;
+    --input-placeholder-text-default: #948f99 !important;
+
+    --text-link: #d0bcff !important;
+    --text-brand: #d0bcff !important;
+    --control-brand-foreground: #d0bcff !important;
+    --control-brand-foreground-new: #d0bcff !important;
+    --badge-text-brand: #141218 !important;
+
+    --text-danger: #f2b8b5 !important;
+    --text-feedback-critical: #f2b8b5 !important;
+    --text-positive: #23a55a !important;
+    --text-feedback-positive: #23a55a !important;
+    --text-warning: #f0b232 !important;
+    --text-feedback-warning: #f0b232 !important;
+    --text-feedback-info: #ccc2dc !important;
+
+    /* interactive state layers — translucent, MD3 opacities */
+    --background-modifier-hover: color-mix(in srgb, #e6e0e9 8%, transparent) !important;
+    --background-mod-subtle: color-mix(in srgb, #e6e0e9 8%, transparent) !important;
+    --bg-mod-faint: color-mix(in srgb, #e6e0e9 8%, transparent) !important;
+    --interactive-background-hover: color-mix(in srgb, #e6e0e9 8%, transparent) !important;
+
+    --background-modifier-active: color-mix(in srgb, #e6e0e9 10%, transparent) !important;
+    --background-mod-normal: color-mix(in srgb, #e6e0e9 10%, transparent) !important;
+    --interactive-background-active: color-mix(in srgb, #e6e0e9 10%, transparent) !important;
+
+    --background-modifier-selected: color-mix(in srgb, #d0bcff 14%, transparent) !important;
+    --background-mod-strong: color-mix(in srgb, #d0bcff 14%, transparent) !important;
+    --bg-mod-strong: color-mix(in srgb, #d0bcff 14%, transparent) !important;
+    --interactive-background-selected: color-mix(in srgb, #d0bcff 14%, transparent) !important;
+
+    --background-modifier-accent: color-mix(in srgb, #e6e0e9 6%, transparent) !important;
+    --background-message-hover: color-mix(in srgb, #e6e0e9 4%, transparent) !important;
+    --message-background-hover: color-mix(in srgb, #e6e0e9 4%, transparent) !important;
+
+    --background-message-highlight: color-mix(in srgb, #ccc2dc 10%, transparent) !important;
+    --background-message-highlight-hover: color-mix(in srgb, #ccc2dc 14%, transparent) !important;
+    --message-highlight-background-default: color-mix(in srgb, #ccc2dc 10%, transparent) !important;
+    --message-highlight-background-hover: color-mix(in srgb, #ccc2dc 14%, transparent) !important;
+
+    --background-mentioned: color-mix(in srgb, #d0bcff 10%, transparent) !important;
+    --background-mentioned-hover: color-mix(in srgb, #d0bcff 14%, transparent) !important;
+    --message-mentioned-background-default: color-mix(in srgb, #d0bcff 10%, transparent) !important;
+    --message-mentioned-background-hover: color-mix(in srgb, #d0bcff 14%, transparent) !important;
+    --mention-background: color-mix(in srgb, #d0bcff 15%, transparent) !important;
+    --mention-foreground: #d0bcff !important;
+
+    --message-reacted-background-default: color-mix(in srgb, #d0bcff 15%, transparent) !important;
+    --message-reacted-text-default: #e6e0e9 !important;
+
+    /* brand ramp — absolute lightness steps, mode-safe */
+    --brand-100: color-mix(in srgb, #d0bcff 12%, #ffffff) !important;
+    --brand-200: color-mix(in srgb, #d0bcff 25%, #ffffff) !important;
+    --brand-260: color-mix(in srgb, #d0bcff 33%, #ffffff) !important;
+    --brand-300: color-mix(in srgb, #d0bcff 40%, #ffffff) !important;
+    --brand-360: color-mix(in srgb, #d0bcff 55%, #ffffff) !important;
+    --brand-400: color-mix(in srgb, #d0bcff 70%, #ffffff) !important;
+    --brand-500: #d0bcff !important;
+    --brand-560: color-mix(in srgb, #d0bcff 90%, #000000) !important;
+    --brand-600: color-mix(in srgb, #d0bcff 85%, #000000) !important;
+    --brand-700: color-mix(in srgb, #d0bcff 70%, #000000) !important;
+    --brand-800: color-mix(in srgb, #d0bcff 55%, #000000) !important;
+    --brand-900: color-mix(in srgb, #d0bcff 40%, #000000) !important;
+    --brand-experiment: #d0bcff !important;
+    --brand-experiment-360: #d0bcff !important;
+    --brand-experiment-500: #d0bcff !important;
+    --blurple-50: #d0bcff !important;
+    --blue-500: #d0bcff !important;
+
+    /* buttons and controls — on-color state layers */
+    --bg-brand: #d0bcff !important;
+    --background-brand: #d0bcff !important;
+    --control-primary-background-default: #d0bcff !important;
+    --control-primary-background-hover: color-mix(in srgb, #d0bcff 92%, #381e72) !important;
+    --control-primary-background-active: color-mix(in srgb, #d0bcff 85%, #381e72) !important;
+    --control-primary-text-default: #381e72 !important;
+    --control-primary-text-hover: #381e72 !important;
+    --control-primary-text-active: #381e72 !important;
+    --control-primary-icon-default: #381e72 !important;
+    --control-primary-icon-hover: #381e72 !important;
+    --control-primary-icon-active: #381e72 !important;
+    --button-filled-brand-background: #d0bcff !important;
+    --button-filled-brand-background-hover: color-mix(in srgb, #d0bcff 92%, #381e72) !important;
+    --button-filled-brand-background-active: color-mix(in srgb, #d0bcff 85%, #381e72) !important;
+    --button-filled-brand-text: #381e72 !important;
+
+    --control-secondary-background-default: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --control-secondary-background-hover: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --control-secondary-background-active: color-mix(in srgb, #36343a 90%, #e6e0e9) !important;
+    --control-secondary-text-default: #e6e0e9 !important;
+    --button-secondary-background: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --button-secondary-background-hover: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --button-secondary-background-active: color-mix(in srgb, #36343a 90%, #e6e0e9) !important;
+    --button-secondary-text: #e6e0e9 !important;
+    --redesign-button-secondary-text: #e6e0e9 !important;
+
+    --button-danger-background: #f2b8b5 !important;
+    --button-danger-background-hover: color-mix(in srgb, #f2b8b5 92%, #601410) !important;
+    --button-danger-background-active: color-mix(in srgb, #f2b8b5 85%, #601410) !important;
+    --button-danger-text: #601410 !important;
+    --control-critical-primary-background-default: #f2b8b5 !important;
+    --button-outline-danger-text: #f2b8b5 !important;
+    --button-outline-danger-text-hover: #f2b8b5 !important;
+    --button-outline-danger-text-active: #f2b8b5 !important;
+    --button-outline-danger-border: #f2b8b5 !important;
+    --button-outline-danger-border-hover: #f2b8b5 !important;
+    --button-outline-danger-border-active: #f2b8b5 !important;
+
+    --button-positive-background: #23a55a !important;
+    --button-positive-background-hover: color-mix(in srgb, #23a55a 90%, #ffffff) !important;
+
+    --button-outline-primary-text: #e6e0e9 !important;
+    --button-outline-primary-text-hover: #e6e0e9 !important;
+    --button-outline-primary-text-active: #e6e0e9 !important;
+    --button-outline-primary-background-hover: color-mix(in srgb, #e6e0e9 8%, transparent) !important;
+    --button-outline-primary-background-active: color-mix(in srgb, #e6e0e9 10%, transparent) !important;
+    --button-outline-brand-text: #d0bcff !important;
+    --button-outline-brand-background-hover: color-mix(in srgb, #d0bcff 10%, transparent) !important;
+    --button-transparent-text: #e6e0e9 !important;
+    --button-transparent-background-hover: color-mix(in srgb, #e6e0e9 8%, transparent) !important;
+    --button-transparent-background-active: color-mix(in srgb, #e6e0e9 10%, transparent) !important;
+
+    --redesign-input-control-selected: #d0bcff !important;
+    --focus-primary: #d0bcff !important;
+    --__adaptive-focus-ring-color: #d0bcff !important;
+
+    /* status — keep Discord semantics, theme only offline */
+    --status-online: #23a55a !important;
+    --status-positive: #23a55a !important;
+    --status-speaking: #23a55a !important;
+    --text-status-online: #23a55a !important;
+    --icon-status-online: #23a55a !important;
+    --status-idle: #f0b232 !important;
+    --text-status-idle: #f0b232 !important;
+    --icon-status-idle: #f0b232 !important;
+    --status-dnd: #f13f43 !important;
+    --text-status-dnd: #f13f43 !important;
+    --icon-status-dnd: #f13f43 !important;
+    --status-danger: #f13f43 !important;
+    --status-offline: #948f99 !important;
+    --text-status-offline: #948f99 !important;
+    --icon-status-offline: #948f99 !important;
+
+    /* feedback, notices, badges */
+    --background-feedback-critical: #8c1d18 !important;
+    --notice-background-critical: #8c1d18 !important;
+    --notice-text-critical: #f9dedc !important;
+    --icon-feedback-critical: #f2b8b5 !important;
+    --background-feedback-positive: #4f378b !important;
+    --notice-background-positive: #4f378b !important;
+    --notice-text-positive: #e6e0e9 !important;
+    --background-feedback-info: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --notice-background-info: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --notice-text-info: #e6e0e9 !important;
+    --background-feedback-warning: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --notice-background-warning: color-mix(in srgb, #2b292f var(--tint-raised), transparent) !important;
+    --notice-text-warning: #e6e0e9 !important;
+    --badge-notification-background: #d0bcff !important;
+    --background-feedback-notification: #d0bcff !important;
+    --red-400: #f2b8b5 !important;
+    --red-430: #f2b8b5 !important;
+    --red-500: #f2b8b5 !important;
+
+    /* inputs, code, spoilers */
+    --input-background-default: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --input-background: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --channeltextarea-background: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --deprecated-text-input-bg: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --input-border-default: #49454e !important;
+    --input-border: #49454e !important;
+    --deprecated-text-input-border: #49454e !important;
+    --background-code: color-mix(in srgb, #211f24 var(--tint-overlay), transparent) !important;
+    --spoiler-hidden-background: color-mix(in srgb, #36343a var(--tint-overlay), transparent) !important;
+    --spoiler-revealed-background: color-mix(in srgb, #211f24 var(--tint-overlay), transparent) !important;
+
+    /* scrollbars */
+    --scrollbar-auto-thumb: #49454e !important;
+    --scrollbar-thin-thumb: #49454e !important;
+    --scrollbar-auto-scrollbar-color-thumb: #49454e !important;
+    --scrollbar-auto-track: transparent !important;
+    --scrollbar-thin-track: transparent !important;
+    --scrollbar-auto-scrollbar-color-track: transparent !important;
+
+    /* borders */
+    --border-faint: color-mix(in srgb, #49454e 30%, transparent) !important;
+    --border-subtle: color-mix(in srgb, #49454e 50%, transparent) !important;
+    --border-muted: #49454e !important;
+    --border-normal: #49454e !important;
+    --border-strong: #948f99 !important;
+}
+
+::selection {
+    background: color-mix(in srgb, #d0bcff 35%, transparent);
+}
+
+.theme-dark .highlight,
+.theme-light .highlight {
+    background: color-mix(in srgb, #d0bcff 30%, transparent);
+    color: inherit;
+}
+
+/* unread pills + notification badges → primary */
+.theme-dark span[class*="unreadPill"],
+.theme-light span[class*="unreadPill"] {
+    --interactive-text-active: #d0bcff !important;
+}
+
+.theme-dark div[class*="numberBadge"],
+.theme-light div[class*="numberBadge"],
+.theme-dark div[class*="newBadge"],
+.theme-light div[class*="newBadge"],
+.theme-dark div[class*="divider"] [class*="endCap"],
+.theme-light div[class*="divider"] [class*="endCap"],
+.theme-dark span[class*="botTag"],
+.theme-light span[class*="botTag"],
+.theme-dark div[class*="newMessagesBar"],
+.theme-light div[class*="newMessagesBar"],
+.theme-dark [class*="selectorButtonSelected"],
+.theme-light [class*="selectorButtonSelected"],
+.theme-dark div[class*="newTopicsBar"],
+.theme-light div[class*="newTopicsBar"],
+.theme-dark [class*="tooltipBrand"],
+.theme-light [class*="tooltipBrand"],
+.theme-dark [class*="roleCheckmark"],
+.theme-light [class*="roleCheckmark"],
+.theme-dark [class*="circleIconButton"],
+.theme-light [class*="circleIconButton"],
+.theme-dark [class*="modeButtonActive"],
+.theme-light [class*="modeButtonActive"],
+.theme-dark [class*="childWrapper"],
+.theme-light [class*="childWrapper"] {
+    --white: #381e72 !important;
+    --white-500: #381e72 !important;
+}
+
+/* search pagination: active page number */
+.theme-dark [class*="pageControl"] [class*="activeButton"],
+.theme-light [class*="pageControl"] [class*="activeButton"] {
+    color: #381e72 !important;
+    --white: #381e72 !important;
+    --white-500: #381e72 !important;
+}
+

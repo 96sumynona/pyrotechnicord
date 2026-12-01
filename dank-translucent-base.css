@@ -10,7 +10,7 @@
 
 :root {
   /* ===================== FONTS ===================== */
-  --font-sans: "Comic Sans MS", "Comic Mono", "Noto Sans", sans-serif;
+  --font-sans: "Comic Sans MS", "Comic Mono", "Noto Sans", sans-serif, "Noto Sans Egyptian Hieroglyphs";
   --font-mono: "Comic Mono", "Comic Sans MS", ui-monospace, monospace;
 
   /* ===================== BLUR =====================
